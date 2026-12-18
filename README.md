@@ -38,13 +38,13 @@ flowchart LR
 
 Instale e confira cada item:
 
-| # | Ferramenta | Como instalar | Para conferir |
-|---|---|---|---|
-| 1 | Rust + target wasm | [rustup](https://rustup.rs), depois `rustup target add wasm32v1-none` | `rustup target list --installed` mostra `wasm32v1-none` |
-| 2 | Stellar CLI | [guia oficial](https://developers.stellar.org/docs/tools/cli/install-cli) | `stellar --version` |
-| 3 | Node 26 + pnpm | versão em `.nvmrc` (Node 22 também roda, mas mostra aviso) | `node -v` e `pnpm -v` |
-| 4 | Claude Code (ou outro agente com suporte a MCP) | [docs](https://docs.claude.com/claude-code) | `claude --version` |
-| 5 | Navegador com passkey | versão atual do Chrome, Safari ou Edge | — |
+| #   | Ferramenta                                      | Como instalar                                                             | Para conferir                                           |
+| --- | ----------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------- |
+| 1   | Rust + target wasm                              | [rustup](https://rustup.rs), depois `rustup target add wasm32v1-none`     | `rustup target list --installed` mostra `wasm32v1-none` |
+| 2   | Stellar CLI                                     | [guia oficial](https://developers.stellar.org/docs/tools/cli/install-cli) | `stellar --version`                                     |
+| 3   | Node 26 + pnpm                                  | versão em `.nvmrc` (Node 22 também roda, mas mostra aviso)                | `node -v` e `pnpm -v`                                   |
+| 4   | Claude Code (ou outro agente com suporte a MCP) | [docs](https://docs.claude.com/claude-code)                               | `claude --version`                                      |
+| 5   | Navegador com passkey                           | versão atual do Chrome, Safari ou Edge                                    | —                                                       |
 
 ---
 
@@ -68,10 +68,10 @@ Abra o `.env` e preencha **só** `PRIVATE_RELAYER_API_KEY`. A chave é gratuita 
 ### 3. Crie sua identidade de deploy
 
 ```sh
-stellar keys generate stroopy --network testnet --fund
+stellar keys generate bob --network testnet --fund
 ```
 
-Isso cria o alias `stroopy` no Stellar CLI e financia a conta pelo Friendbot. É esse **alias** que você vai passar no deploy, nunca a chave secreta.
+Isso cria o alias `bob` no Stellar CLI e financia a conta pelo Friendbot. É esse **alias** que você vai passar no deploy, nunca a chave secreta.
 
 ### 4. Rode os testes
 
@@ -91,7 +91,7 @@ O arquivo `.mcp.json` do projeto já registra o servidor `raven`. Ao abrir o Cla
 2. Rode `/mcp`, faça o login OAuth no navegador e aceite os termos.
 3. Teste com este prompt:
 
-   > *"Use o Stellar Raven para achar a doc oficial do Stellar RPC sobre checar o status de uma transação e cite a fonte."*
+   > _"Use o Stellar Raven para achar a doc oficial do Stellar RPC sobre checar o status de uma transação e cite a fonte."_
 
 Se estiver usando outro agente, ou o Claude Code fora desta pasta, adicione o servidor na mão:
 
@@ -106,10 +106,10 @@ claude mcp add --transport http raven https://raven.stellar.org/mcp
 ### Ciclo do contrato
 
 ```sh
-cargo test --workspace                                   # 1. testes antes de qualquer deploy
-npx ctg doctor                                           # 2. confere o ambiente
-npx ctg build crowdfunding                               # 3. compila o wasm
-npx ctg deploy crowdfunding --network testnet --source stroopy   # 4. publica na testnet
+cargo test --workspace                                       # 1. testes antes de qualquer deploy
+npx ctg doctor                                               # 2. confere o ambiente
+npx ctg build crowdfunding                                   # 3. compila o wasm
+npx ctg deploy crowdfunding --network testnet --source bob   # 4. publica na testnet
 ```
 
 A Caatinga grava o contract ID em `caatinga.artifacts.json`. **Não** copie esse ID para o `.env` nem edite o arquivo à mão.
@@ -144,7 +144,7 @@ AGENTS.md, CLAUDE.md← regras que o agente segue
 ## Regras de segurança
 
 - **Use só a testnet.**
-- Em `--source`, passe sempre um **alias** (`stroopy`), nunca uma chave secreta `S...`.
+- Em `--source`, passe sempre um **alias** (`bob`), nunca uma chave secreta `S...`.
 - `PRIVATE_RELAYER_API_KEY` só pode ser usada no servidor. Nunca importe essa variável em código que roda no navegador.
 - Faça o deploy com a Caatinga, não com `stellar contract deploy` direto.
 
@@ -152,13 +152,13 @@ AGENTS.md, CLAUDE.md← regras que o agente segue
 
 ## Problemas comuns
 
-| Sintoma | Solução |
-|---|---|
-| Variáveis `PRIVATE_*` aparecem como `undefined` | Reinicie o `pnpm dev` depois de editar o `.env`. |
-| Relayer responde 401 ou 403 | Gere uma nova chave em <https://channels.openzeppelin.com/testnet/gen>. |
-| O login não encontra a carteira | Tente outro navegador ou perfil. O indexador também precisa de alguns ledgers para enxergar a conta nova. |
-| `ctg doctor` reclama de `wasm32v1-none` | Rode `rustup target add wasm32v1-none`. |
-| Erro de versão do Node | Use a versão do `.nvmrc` (`nvm use`). |
+| Sintoma                                         | Solução                                                                                                   |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Variáveis `PRIVATE_*` aparecem como `undefined` | Reinicie o `pnpm dev` depois de editar o `.env`.                                                          |
+| Relayer responde 401 ou 403                     | Gere uma nova chave em <https://channels.openzeppelin.com/testnet/gen>.                                   |
+| O login não encontra a carteira                 | Tente outro navegador ou perfil. O indexador também precisa de alguns ledgers para enxergar a conta nova. |
+| `ctg doctor` reclama de `wasm32v1-none`         | Rode `rustup target add wasm32v1-none`.                                                                   |
+| Erro de versão do Node                          | Use a versão do `.nvmrc` (`nvm use`).                                                                     |
 
 ---
 
