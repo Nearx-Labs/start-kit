@@ -129,9 +129,6 @@ Abra a URL que aparecer no terminal (normalmente <http://localhost:5173>).
 ```
 contracts/
   crowdfunding/     ← contrato da aula (hoje só tem version() e um teste)
-  hello_world/      ← referência do template, já funciona ponta a ponta
-packages/
-  hello-world/      ← bindings TypeScript do hello_world
 src/                ← frontend SvelteKit + Smart Account Kit
   routes/api/send/  ← proxy do relayer (roda no servidor)
 caatinga.config.ts  ← configuração de deploy (testnet)
